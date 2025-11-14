@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0faff;
+    }
+
+    .header {
+      background: #0a8cd2;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 20px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #0a8cd2;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      border-radius: 4px;
+      text-align: left;
+    }
+
+    th {
+      background: #e8f5ff;
+      color: #0a8cd2;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      background: #0a8cd2;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      display: inline-block;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    .btn:hover {
+      background: #0677b3;
+    }
+
+    .logout {
+      background: #ff4444;
+      margin-top: 25px;
+    }
+    .logout:hover {
+      background: #cc0000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">Patient Dashboard</div>
+
+  <div class="container">
+
+    <!-- Upcoming Appointments -->
+    <div class="card">
+      <h2>Your Appointments</h2>
+      <table>
+        <tr>
+          <th>Doctor</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+
+        <tr>
+          <td>Dr. Rahul Sharma</td>
+          <td>2025-11-15</td>
+          <td>10:00 AM</td>
+          <td>Confirmed</td>
+        </tr>
+
+        <tr>
+          <td>Dr. Priya Verma</td>
+          <td>2025-11-18</td>
+          <td>02:00 PM</td>
+          <td>Pending</td>
+        </tr>
+      </table>
+
+      <a href="appointments.html" class="btn">Book New Appointment</a>
+    </div>
+
+    <!-- Prescriptions -->
+    <div class="card">
+      <h2>Your Prescriptions</h2>
+      <table>
+        <tr>
+          <th>Doctor</th>
+          <th>Prescription</th>
+          <th>Date</th>
+        </tr>
+
+        <tr>
+          <td>Dr. Aarav Kumar</td>
+          <td>Paracetamol 500mg - 3 times a day</td>
+          <td>2025-10-10</td>
+        </tr>
+
+        <tr>
+          <td>Dr. Sneha Gupta</td>
+          <td>Vitamin D3 Weekly Dose</td>
+          <td>2025-09-28</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Medicine Reminder -->
+    <div class="card">
+      <h2>Medicine Reminder</h2>
+
+      <table>
+        <tr>
+          <th>Medicine</th>
+          <th>Time</th>
+          <th>Dosage</th>
+        </tr>
+
+        <tr>
+          <td>Paracetamol</td>
+          <td>09:00 AM</td>
+          <td>1 Tablet</td>
+        </tr>
+
+        <tr>
+          <td>Vitamin D3</td>
+          <td>07:00 PM</td>
+          <td>1 Capsule</td>
+        </tr>
+      </table>
+
+      <a href="medicine-reminder-dashboard.html" class="btn">Add Reminder</a>
+    </div>
+
+    <a href="index.html" class="btn logout">Logout</a>
+
+  </div>
+
+</body>
+</html>

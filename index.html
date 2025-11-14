@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthCare - Medicine Reminder App</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f7fb;
+      color: #333;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      background: linear-gradient(90deg, #0a8cd2, #067bb6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #fff;
+      transition: 0.3s;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* Header */
+    header {
+      background: url('https://i.ibb.co/NFg9H2r/doctor-stethoscope.jpg') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 130px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1;
+    }
+    header h1, header p, header .btn { position: relative; z-index: 2; }
+    header h1 {
+      font-size: 3rem;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+      animation: fadeInDown 1s ease-in-out;
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      background: linear-gradient(45deg, #ff8800, #ffa733);
+      color: white;
+      padding: 12px 25px;
+      margin: 8px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+      background: linear-gradient(45deg, #ffa733, #ff8800);
+    }
+
+    /* Icon Grid */
+    .icon-grid {
+      background: url('https://i.ibb.co/ZGNHRgV/medical-pattern-bg.jpg') no-repeat center/cover;
+      position: relative;
+      padding: 70px 20px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    .icon-grid::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.85);
+      z-index: 1;
+    }
+    .icon-grid > * { position: relative; z-index: 2; }
+
+    .icon-card {
+      text-align: center;
+      padding: 25px;
+      width: 200px;
+      margin: 15px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      background: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .icon-card img {
+      width: 70px;
+      transition: 0.3s;
+    }
+    .icon-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      background: linear-gradient(180deg, #e6f5ff, #ffffff);
+    }
+    .icon-card:hover img { transform: scale(1.1); }
+
+    /* Scroll Animation Class */
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: all 0.8s ease-out;
+    }
+
+    /* Other Sections */
+    section {
+      padding: 70px 20px;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    #doctors-section {
+      background: url('https://i.ibb.co/Fx8HGx5/doctors-bg.jpg') no-repeat center center/cover;
+    }
+    #patients-section {
+      background: url('https://i.ibb.co/bRqq2Wr/patient-bg.jpg') no-repeat center center/cover;
+    }
+    #features-section {
+      background: url('https://i.ibb.co/XZSDM5H/medical-lab.jpg') no-repeat center center/cover;
+    }
+    #doctors-section::after,
+    #patients-section::after,
+    #features-section::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      color: #333;
+      padding: 25px;
+      border-radius: 15px;
+      width: 220px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      background: #f0fbff;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    #features-section ul {
+      list-style: none;
+      position: relative;
+      z-index: 2;
+      font-size: 1.1rem;
+      text-align: left;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    #features-section li {
+      margin: 12px 0;
+      padding-left: 30px;
+      position: relative;
+    }
+    #features-section li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #00ff99;
+      font-weight: bold;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #0a8cd2;
+      color: white;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="#">Home</a>
+    <a href="doctor-login.html">Doctor Login</a>
+    <a href="patient-login.html">Patient Login</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="medicine-reminder-dashboard.html">Medicine Reminder</a>
+  </nav>
+
+  <header>
+    <h1>HealthCare Management System</h1>
+    <p id="typing-text"></p>
+    <a href="doctor-login.html" class="btn">Doctor Login</a>
+    <a href="patient-login.html" class="btn">Patient Login</a>
+    <a href="appointments.html" class="btn">Book Appointment</a>
+    <a href="medicine-reminder-dashboard.html" class="btn">Medicine Reminder</a>
+  </header>
+
+  <section class="icon-grid">
+    <div class="icon-card">
+      <img src="https://img.icons8.com/color/96/doctor-male.png">
+      <h3>Doctors</h3>
+      <p>Top specialists ready for your online appointments.</p>
+    </div>
+    <div class="icon-card">
+      <img src="https://img.icons8.com/color/96/patient-care.png">
+      <h3>Patients</h3>
+      <p>Easy login & medical record tracking.</p>
+    </div>
+    <div class="icon-card">
+      <img src="https://img.icons8.com/color/96/pill.png">
+      <h3>Medicine Reminder</h3>
+      <p>Never miss your dose again with alerts.</p>
+    </div>
+    <div class="icon-card">
+      <img src="https://img.icons8.com/color/96/treatment-plan.png">
+      <h3>Appointments</h3>
+      <p>Book & manage appointments easily.</p>
+    </div>
+  </section>
+
+  <section id="doctors-section">
+    <h2>Our Specialist Doctors</h2>
+    <div class="card-grid">
+      <div class="card"><h3>Cardiologist</h3><p>Heart specialist for your cardiac health.</p></div>
+      <div class="card"><h3>Neurologist</h3><p>Experts for brain & nervous system.</p></div>
+      <div class="card"><h3>Physician</h3><p>General health & diagnosis.</p></div>
+      <div class="card"><h3>Orthopedic</h3><p>Bone & joint pain treatment.</p></div>
+    </div>
+  </section>
+
+  <section id="patients-section">
+    <h2>Patient Services</h2>
+    <div class="card-grid">
+      <div class="card"><h3>Medical Records</h3><p>Access your health reports anytime.</p></div>
+      <div class="card"><h3>Appointment Booking</h3><p>Quick & secure booking system.</p></div>
+      <div class="card"><h3>Prescriptions</h3><p>View doctor prescriptions easily.</p></div>
+      <div class="card"><h3>Medicine Alerts</h3><p>Get notified when it’s time to take your medicine.</p></div>
+    </div>
+  </section>
+
+  <section id="features-section">
+    <h2>Why Choose Our Platform?</h2>
+    <ul>
+      <li>Secure Doctor & Patient Login System</li>
+      <li>Real-time Appointment Booking</li>
+      <li>Automated Medicine Reminders</li>
+      <li>Digital Prescription Storage</li>
+      <li>Health Report History Access</li>
+      <li>24/7 Support and Notifications</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 HealthCare System | Designed for Better Health ❤️</p>
+  </footer>
+
+  <script>
+    // 🌟 Welcome Message
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        alert("👋 Welcome to HealthCare Management System!");
+      }, 1000);
+    });
+
+    // ✨ Typing Effect for Header Text
+    const text = "Your All-in-One Medical Assistant — Doctor | Patient | Appointments | Medicine Reminder";
+    let index = 0;
+    function typeEffect() {
+      const typing = document.getElementById("typing-text");
+      if (index < text.length) {
+        typing.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 40);
+      }
+    }
+    window.onload = typeEffect;
+
+    // 🌈 Scroll Animation for Icon Cards
+    const cards = document.querySelectorAll('.icon-card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>

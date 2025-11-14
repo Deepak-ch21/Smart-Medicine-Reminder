@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Success</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://i.ibb.co/8BmZk6S/medical-bg.jpg') no-repeat center/cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .box {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.93);
+      width: 380px;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      color: #0a8cd2;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 17px;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .btn {
+      background: #0a8cd2;
+      color: white;
+      padding: 12px 22px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #0677b3;
+    }
+
+    .home-btn {
+      margin-top: 15px;
+      background: #ff8800;
+    }
+    .home-btn:hover {
+      background: #e97700;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="box">
+    <h2>Appointment Booked!</h2>
+    <p>Your appointment has been successfully scheduled.</p>
+
+    <a href="appointments.html" class="btn">Book Another Appointment</a>
+    <br><br>
+    <a href="index.html" class="btn home-btn">Go to Home</a>
+  </div>
+
+</body>
+</html>

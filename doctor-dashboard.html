@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2faff;
+    }
+
+    .header {
+      background: #0a8cd2;
+      color: white;
+      padding: 18px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 20px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #0a8cd2;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      border-radius: 4px;
+      text-align: left;
+    }
+
+    th {
+      background: #e8f5ff;
+      color: #0a8cd2;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      background: #0a8cd2;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      display: inline-block;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: #0677b3;
+    }
+
+    .logout {
+      background: #ff4444;
+      margin-top: 25px;
+    }
+
+    .logout:hover {
+      background: #cc0000;
+    }
+
+    textarea, input {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+    }
+
+    .delete-btn {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: #cc0000;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="header" id="headerText">Doctor Dashboard</div>
+
+  <div class="container">
+
+    <!-- Upcoming Appointments -->
+    <div class="card">
+      <h2>Upcoming Appointments</h2>
+      <table>
+        <tr>
+          <th>Patient Name</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+
+        <tr>
+          <td>Rohan Kumar</td>
+          <td>2025-11-15</td>
+          <td>10:00 AM</td>
+          <td>Confirmed</td>
+        </tr>
+
+        <tr>
+          <td>Priya Singh</td>
+          <td>2025-11-16</td>
+          <td>11:30 AM</td>
+          <td>Pending</td>
+        </tr>
+
+        <tr>
+          <td>Amit Patel</td>
+          <td>2025-11-16</td>
+          <td>01:00 PM</td>
+          <td>Confirmed</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Patient List -->
+    <div class="card">
+      <h2>Patient List</h2>
+      <table>
+        <tr>
+          <th>Patient Name</th>
+          <th>Age</th>
+          <th>Condition</th>
+        </tr>
+
+        <tr>
+          <td>Rohan Kumar</td>
+          <td>31</td>
+          <td>Chest Pain</td>
+        </tr>
+
+        <tr>
+          <td>Priya Singh</td>
+          <td>27</td>
+          <td>Migraine</td>
+        </tr>
+
+        <tr>
+          <td>Amit Patel</td>
+          <td>40</td>
+          <td>Blood Pressure</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Prescription Section -->
+    <div class="card">
+      <h2>Write Prescription</h2>
+
+      <form id="prescriptionForm">
+        <label>Patient Name</label>
+        <input type="text" id="patientName" placeholder="Enter patient name" style="width:100%; padding:10px; margin-bottom:10px; border-radius:8px; border:1px solid #ccc;" required>
+
+        <label>Prescription Details</label>
+        <textarea id="prescriptionDetails" placeholder="Write prescription..." style="width:100%; height:120px; padding:10px; border-radius:8px; border:1px solid #ccc;" required></textarea>
+
+        <button class="btn" type="submit">💾 Save Prescription</button>
+      </form>
+    </div>
+
+    <!-- Saved Prescriptions -->
+    <div class="card">
+      <h2>Saved Prescriptions</h2>
+      <table id="prescriptionTable">
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Prescription</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="prescriptionList">
+          <!-- Prescriptions will load dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <button class="btn logout" id="logoutBtn">Logout</button>
+
+  </div>
+
+  <script>
+    // 🩺 Greet doctor on dashboard load
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!localStorage.getItem("doctorLoggedIn")) {
+        alert("⚠️ Please login first!");
+        window.location.href = "doctor-login.html";
+        return;
+      }
+
+      const header = document.getElementById("headerText");
+      header.textContent = "👨‍⚕️ Welcome, Doctor!";
+
+      loadPrescriptions();
+    });
+
+    // 🎯 Get form elements
+    const form = document.getElementById("prescriptionForm");
+    const patientName = document.getElementById("patientName");
+    const prescriptionDetails = document.getElementById("prescriptionDetails");
+    const prescriptionList = document.getElementById("prescriptionList");
+
+    // 💾 Handle form submission
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = patientName.value.trim();
+      const details = prescriptionDetails.value.trim();
+
+      if (!name || !details) {
+        alert("⚠️ Please fill in all fields!");
+        return;
+      }
+
+      const prescription = { name, details };
+      addPrescriptionToTable(prescription);
+      savePrescriptionToLocal(prescription);
+
+      alert("✅ Prescription saved successfully!");
+      form.reset();
+    });
+
+    // 🧾 Add to table dynamically
+    function addPrescriptionToTable(prescription) {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${prescription.name}</td>
+        <td>${prescription.details}</td>
+        <td><button class="delete-btn">Delete</button></td>
+      `;
+
+      // Delete button action
+      row.querySelector(".delete-btn").addEventListener("click", () => {
+        row.remove();
+        deletePrescriptionFromLocal(prescription);
+      });
+
+      prescriptionList.appendChild(row);
+    }
+
+    // 💽 Save to localStorage
+    function savePrescriptionToLocal(prescription) {
+      const prescriptions = JSON.parse(localStorage.getItem("prescriptions")) || [];
+      prescriptions.push(prescription);
+      localStorage.setItem("prescriptions", JSON.stringify(prescriptions));
+    }
+
+    // 📥 Load saved prescriptions
+    function loadPrescriptions() {
+      const prescriptions = JSON.parse(localStorage.getItem("prescriptions")) || [];
+      prescriptions.forEach(p => addPrescriptionToTable(p));
+    }
+
+    // ❌ Delete prescription from localStorage
+    function deletePrescriptionFromLocal(toDelete) {
+      let prescriptions = JSON.parse(localStorage.getItem("prescriptions")) || [];
+      prescriptions = prescriptions.filter(p => !(p.name === toDelete.name && p.details === toDelete.details));
+      localStorage.setItem("prescriptions", JSON.stringify(prescriptions));
+    }
+
+    // 🚪 Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("doctorLoggedIn");
+      alert("👋 Logged out successfully!");
+      window.location.href = "doctor-login.html";
+    });
+  </script>
+
+</body>
+</html>
